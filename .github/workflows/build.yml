@@ -34,8 +34,11 @@ jobs:
 
       # Android NDK via sdkmanager (fastest path on ubuntu-latest)
       - name: Set up Android SDK + NDK
-        uses: android-actions/setup-android@v3
-
+        uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: 15859902
+          packages: platform-tools
+          accept-android-sdk-licenses: true
       - name: Install NDK ${{ env.NDK_VERSION }}
         run: sdkmanager "ndk;${{ env.NDK_VERSION }}"
 
